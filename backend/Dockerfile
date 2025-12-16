@@ -9,8 +9,9 @@ COPY . .
 RUN --mount=type=cache,target=/root/.npm \
     npm ci && npm run generate:i18nkeys && npm run build
 
-# Stage 2: Create the final image without source files
-FROM ghcr.io/ticketz-oss/node
+# Stage 2: Create the final image without source files // https://github.com/ticketz-oss/ticketz-docker-base/pkgs/container/node
+# Source verificado em 16/12/2025 por Fabricio Sander
+FROM ghcr.io/ticketz-oss/node@sha256:6222152ec2324a5afae74bbfec55ea793b7fb43cf954ffda3a916538a39bb79e
 
 ARG TICKETZ_REGISTRY_URL
 
