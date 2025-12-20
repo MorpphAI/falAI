@@ -5,12 +5,12 @@ import { Helmet } from 'react-helmet';
 const ga4Tag = process.env.REACT_APP_GA_ID;
 
 const GoogleAnalytics = () => {
-  // Se não houver ID configurado, não injeta nada
-  if (!ga4Tag) return null;
-
-  const scriptSrc = `https://www.googletagmanager.com/gtag/js?id=${ga4Tag}`;
+  const scriptSrc = ga4Tag ? `https://www.googletagmanager.com/gtag/js?id=${ga4Tag}` : null;
 
   useEffect(() => {
+    // Se não houver ID configurado, não faz nada
+    if (!ga4Tag) return;
+
     // Inicialização do GA4
     window.dataLayer = window.dataLayer || [];
     function gtag() {
@@ -22,6 +22,9 @@ const GoogleAnalytics = () => {
       'page_title': window.location.host
     });
   }, []);
+
+  // Se não houver ID configurado, não renderiza nada
+  if (!ga4Tag) return null;
 
   return (
     <Helmet>
